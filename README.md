@@ -6,11 +6,13 @@ Indicador gratuito para MetaTrader 5: una barra flotante con dibujo libre, rect�
 
 **Prototipo (fase 1).** Por ahora solo trae el dibujo libre a mano alzada, para validar la precisión y la fluidez del anclaje a tiempo/precio. Todavía no hay barra.
 
-| Tecla    | Acción                                         |
-|----------|------------------------------------------------|
-| `P`      | Activa o desactiva el lápiz                    |
-| `Esc`    | Cancela el trazo en curso y sale del lápiz     |
-| `Ctrl+Z` | Borra el último trazo visible en esta temporalidad |
+| Tecla | Acción |
+|-------|--------|
+| `P`   | Activa o desactiva el lápiz |
+| `Z`   | Con el lápiz activo, borra el último trazo visible en esta temporalidad |
+| `Esc` | Cancela el trazo en curso y sale del lápiz |
+
+`Ctrl+Z` queda como alternativa para deshacer, pero MT5 suele interceptarlo antes de que llegue al indicador.
 
 Con el lápiz activo, mantén pulsado el botón izquierdo y dibuja. Al soltar, el trazo se simplifica y se guarda como segmentos de tendencia anclados a tiempo/precio. Se ve en la temporalidad donde se dibujó y en las menores.
 
@@ -25,7 +27,7 @@ Todos los objetos llevan el prefijo `DTB_`: el indicador nunca toca tus dibujos 
 | Tolerancia de simplificación (px) | 2.0 | Ramer-Douglas-Peucker en píxeles; 0 desactiva la simplificación |
 | Anclaje en el tiempo | Fraccional | `Nativo`: el tiempo que devuelve MT5. `Fraccional`: posición dentro de la vela |
 | Bloquear desplazamiento en todo el modo lápiz | No | Si el gráfico se mueve unos píxeles al empezar un trazo, actívalo |
-| Registrar mediciones | Sí | Escribe en la pestaña Expertos los datos de cada trazo (solo en el prototipo) |
+| Registrar mediciones | Sí | Escribe en la pestaña Expertos los datos de cada trazo y cada tecla pulsada (solo en el prototipo) |
 
 ## Instalación
 
