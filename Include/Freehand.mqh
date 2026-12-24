@@ -146,10 +146,17 @@ public:
                Commit();
      }
 
+   bool              IsActive() const { return m_active; }
+
    void              Undo()
      {
-      if(!m_drawing && DeleteLastVisibleStroke())
+      if(m_drawing)
+         return;
+      const bool deleted = DeleteLastVisibleStroke();
+      if(deleted)
          ChartRedraw();
+      if(m_settings.debugLog)
+         Print(deleted ? "DTB: deshacer -> trazo borrado" : "DTB: deshacer -> no hay trazos visibles");
      }
   };
 
