@@ -1,4 +1,4 @@
-#ifndef DTB_FREEHAND_MQH
+﻿#ifndef DTB_FREEHAND_MQH
 #define DTB_FREEHAND_MQH
 
 #include "Anchor.mqh"

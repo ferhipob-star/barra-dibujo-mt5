@@ -1,4 +1,4 @@
-#ifndef DTB_GEOMETRY_MQH
+﻿#ifndef DTB_GEOMETRY_MQH
 #define DTB_GEOMETRY_MQH
 
 #include "Defines.mqh"

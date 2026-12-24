@@ -1,4 +1,4 @@
-#ifndef DTB_ANCHOR_MQH
+﻿#ifndef DTB_ANCHOR_MQH
 #define DTB_ANCHOR_MQH
 
 enum ENUM_DTB_ANCHOR

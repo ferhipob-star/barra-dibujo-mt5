@@ -1,4 +1,4 @@
-#ifndef DTB_SEGMENTS_MQH
+﻿#ifndef DTB_SEGMENTS_MQH
 #define DTB_SEGMENTS_MQH
 
 #include "Defines.mqh"

@@ -1,4 +1,4 @@
-#ifndef DTB_STROKE_STORE_MQH
+﻿#ifndef DTB_STROKE_STORE_MQH
 #define DTB_STROKE_STORE_MQH
 
 #include "Segments.mqh"

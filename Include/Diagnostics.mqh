@@ -1,4 +1,4 @@
-#ifndef DTB_DIAGNOSTICS_MQH
+﻿#ifndef DTB_DIAGNOSTICS_MQH
 #define DTB_DIAGNOSTICS_MQH
 
 #include "Anchor.mqh"

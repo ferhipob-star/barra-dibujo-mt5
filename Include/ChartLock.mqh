@@ -1,4 +1,4 @@
-#ifndef DTB_CHART_LOCK_MQH
+﻿#ifndef DTB_CHART_LOCK_MQH
 #define DTB_CHART_LOCK_MQH
 
 // Desactiva una propiedad booleana del gráfico y devuelve su valor original al liberar.
