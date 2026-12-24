@@ -1,4 +1,4 @@
-# Barra de dibujo MT5 (DrawingToolbar)
+# Barra de Dibujo MT5
 
 Indicador gratuito para MetaTrader 5: una barra flotante con dibujo libre, rectángulos, herramienta de posición con riesgo (SL/TP, R:R y lotaje por % de riesgo), FVG asistido y estilos predefinidos. Es un **indicador** (no un EA), así que convive con un EA en el mismo gráfico.
 
@@ -32,7 +32,7 @@ Todos los objetos llevan el prefijo `DTB_`: el indicador nunca toca tus dibujos 
 1. En MT5: **Archivo > Abrir carpeta de datos**, y entra en `MQL5\Indicators`.
 2. Clona el repositorio ahí:
    ```powershell
-   git clone https://github.com/FernandoHip/mt5-drawing-toolbar.git DrawingToolbar
+   git clone https://github.com/ferhipob-star/barra-dibujo-mt5.git DrawingToolbar
    ```
 3. Compila (ver abajo) y arrastra **DrawingToolbar** desde el Navegador al gráfico.
 
