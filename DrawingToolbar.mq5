@@ -1,7 +1,7 @@
 ﻿//+------------------------------------------------------------------+
 //| DrawingToolbar: prototipo de dibujo libre (fase 1)               |
 //+------------------------------------------------------------------+
-#property copyright "FernandoHip"
+#property copyright "ferhipob-star"
 #property version   "1.00"
 #property description "P: lápiz | Esc: salir | Ctrl+Z: deshacer el último trazo"
 #property indicator_chart_window
