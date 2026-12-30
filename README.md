@@ -12,8 +12,6 @@ Indicador gratuito para MetaTrader 5: una barra flotante con dibujo libre, rect�
 | `Z`   | Con el lápiz activo, borra el último trazo visible en esta temporalidad |
 | `Esc` | Cancela el trazo en curso y sale del lápiz |
 
-`Ctrl+Z` queda como alternativa para deshacer, pero MT5 suele interceptarlo antes de que llegue al indicador.
-
 Con el lápiz activo, mantén pulsado el botón izquierdo y dibuja. Al soltar, el trazo se simplifica y se guarda como segmentos de tendencia anclados a tiempo/precio. Se ve en la temporalidad donde se dibujó y en las menores.
 
 Todos los objetos llevan el prefijo `DTB_`: el indicador nunca toca tus dibujos nativos. Los trazos se guardan con el gráfico como objetos normales de MT5.
@@ -25,9 +23,7 @@ Todos los objetos llevan el prefijo `DTB_`: el indicador nunca toca tus dibujos 
 | Color del lápiz | DodgerBlue | |
 | Grosor (1-5) | 2 | |
 | Tolerancia de simplificación (px) | 2.0 | Ramer-Douglas-Peucker en píxeles; 0 desactiva la simplificación |
-| Anclaje en el tiempo | Fraccional | `Nativo`: el tiempo que devuelve MT5. `Fraccional`: posición dentro de la vela |
-| Bloquear desplazamiento en todo el modo lápiz | No | Si el gráfico se mueve unos píxeles al empezar un trazo, actívalo |
-| Registrar mediciones | Sí | Escribe en la pestaña Expertos los datos de cada trazo y cada tecla pulsada (solo en el prototipo) |
+| Registrar mediciones | No | Escribe en la pestaña Expertos los datos de cada trazo y cada tecla pulsada (solo en el prototipo) |
 
 ## Instalación
 
@@ -57,11 +53,11 @@ DrawingToolbar.mq5      punto de entrada: inputs, teclado y eventos del ratón
 Include/
   Defines.mqh           prefijos de objetos y estructura de punto
   Geometry.mqh          simplificación Ramer-Douglas-Peucker
-  Anchor.mqh            píxel -> tiempo/precio (modos nativo y fraccional)
+  Anchor.mqh            píxel -> tiempo/precio 
   Segments.mqh          creación de segmentos OBJ_TREND
   StrokeStore.mqh       guardar, visibilidad por temporalidad y deshacer
   ChartLock.mqh         bloqueo y restauración de propiedades del gráfico
   Freehand.mqh          máquina de estados del lápiz y vista previa
   Diagnostics.mqh       mediciones del prototipo
-docs/prototype-notes.md hallazgos y pruebas de esta fase
+docs/testing.md         pruebas y hallazgos de cada fase
 ```
