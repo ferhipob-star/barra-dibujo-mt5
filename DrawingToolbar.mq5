@@ -1,99 +1,84 @@
 ﻿//+------------------------------------------------------------------+
-//| DrawingToolbar: prototipo de dibujo libre (fase 1)               |
+//| DrawingToolbar: barra de dibujo flotante para MT5                |
 //+------------------------------------------------------------------+
 #property copyright "ferhipob-star"
-#property version   "1.00"
-#property description "P: lápiz | Z: deshacer el último trazo (en modo lápiz) | Esc: salir"
+#property version   "1.10"
+#property description "Barra de dibujo: lápiz (P), rectángulo (B), borrador (E), deshacer (Z), ocultar (H), cursor (Esc)."
+#property description "Es un indicador: convive con un EA en el mismo gráfico."
 #property indicator_chart_window
 #property indicator_buffers 0
 #property indicator_plots   0
 
-#include "Include/Freehand.mqh"
+#include "Include/App.mqh"
 
-input color           InpColor           = clrDodgerBlue;       // Color del lápiz
-input int             InpWidth           = 2;                   // Grosor (1-5)
-input double          InpSimplifyPx      = 2.0;                 // Tolerancia de simplificación (px)
-input bool            InpDebugLog        = false;               // Registrar mediciones en la pestaña Expertos
+input group "Dibujo"
+input double InpSimplifyPx = 2.0;   // Tolerancia de simplificación del lápiz (px)
+input group "Teclas (una letra o cifra; Esc para escape)"
+input string InpKeyPen     = "P";   // Lápiz
+input string InpKeyRect    = "B";   // Rectángulo
+input string InpKeyEraser  = "E";   // Borrador
+input string InpKeyUndo    = "Z";   // Deshacer
+input string InpKeyHide    = "H";   // Ocultar/mostrar
+input string InpKeyCancel  = "Esc"; // Salir al cursor
+input group "Diagnóstico"
+input bool   InpDebugLog   = false; // Registrar mediciones en la pestaña Expertos
 
-#define KEY_ESCAPE      27
-#define KEY_P           80
-#define KEY_Z           90
-// Bits de sparam en CHARTEVENT_KEYDOWN (los mismos que el lParam de WM_KEYDOWN).
-#define KEY_ALT_FLAG    0x2000
-#define KEY_REPEAT_FLAG 0x4000
+#define DTB_TIMER_MS 250
 
-CFreehand g_freehand;
-
-struct KeyModifiers
-  {
-   bool              control;
-   bool              shift;
-   bool              alt;
-  };
-
-KeyModifiers ReadModifiers(const int flags)
-  {
-   KeyModifiers modifiers;
-   modifiers.control = TerminalInfoInteger(TERMINAL_KEYSTATE_CONTROL) < 0;
-   modifiers.shift = TerminalInfoInteger(TERMINAL_KEYSTATE_SHIFT) < 0;
-   modifiers.alt = (flags & KEY_ALT_FLAG) != 0;
-   return modifiers;
-  }
-
-bool NoModifiers(const KeyModifiers &modifiers)
-  {
-   return !modifiers.control && !modifiers.shift && !modifiers.alt;
-  }
+CDrawingApp g_app;
 
 int OnInit()
   {
-   FreehandSettings settings;
-   settings.lineColor = InpColor;
-   settings.width = (int)MathMax(1, MathMin(5, InpWidth));
-   settings.simplifyPx = MathMax(0.0, InpSimplifyPx);
-   settings.debugLog = InpDebugLog;
-   g_freehand.Configure(settings);
+   AppConfig config;
+   config.simplifyPx = MathMax(0.0, InpSimplifyPx);
+   config.debugLog = InpDebugLog;
+   config.keyPen = InpKeyPen;
+   config.keyRect = InpKeyRect;
+   config.keyEraser = InpKeyEraser;
+   config.keyUndo = InpKeyUndo;
+   config.keyHide = InpKeyHide;
+   config.keyCancel = InpKeyCancel;
    // No se desactiva al salir: un EA del mismo gráfico puede necesitarlo.
    ChartSetInteger(0, CHART_EVENT_MOUSE_MOVE, true);
+   if(!g_app.Init(config))
+      return INIT_FAILED;
+   EventSetMillisecondTimer(DTB_TIMER_MS);
    return INIT_SUCCEEDED;
   }
 
-// Los trazos terminados se conservan siempre; solo se limpia lo temporal.
+// Los dibujos se conservan siempre; solo se limpia lo temporal.
 void OnDeinit(const int reason)
   {
-   g_freehand.ExitMode();
+   EventKillTimer();
+   g_app.Deinit(reason);
   }
 
 int OnCalculate(const int rates_total, const int prev_calculated, const int begin, const double &price[])
   {
+   g_app.OnCalculate();
    return rates_total;
   }
 
-void OnKeyDown(const int key, const int flags, const int repeatCount)
+void OnTimer()
   {
-   const KeyModifiers modifiers = ReadModifiers(flags);
-   if(InpDebugLog)
-      PrintFormat("DTB tecla: código=%d flags=0x%04X repeticiones=%d ctrl=%s shift=%s alt=%s lápiz=%s",
-                  key, flags, repeatCount, modifiers.control ? "sí" : "no", modifiers.shift ? "sí" : "no",
-                  modifiers.alt ? "sí" : "no", g_freehand.IsActive() ? "sí" : "no");
-   if((flags & KEY_REPEAT_FLAG) != 0)
-      return;
-
-   if(key == KEY_P && NoModifiers(modifiers))
-      g_freehand.ToggleMode();
-   else
-      if(key == KEY_ESCAPE)
-         g_freehand.ExitMode();
-      else
-         if(key == KEY_Z && NoModifiers(modifiers) && g_freehand.IsActive())
-            g_freehand.Undo();
+   g_app.OnTimer();
   }
 
 void OnChartEvent(const int id, const long &lparam, const double &dparam, const string &sparam)
   {
-   if(id == CHARTEVENT_KEYDOWN)
-      OnKeyDown((int)lparam, (int)StringToInteger(sparam), (int)dparam);
-   else
-      if(id == CHARTEVENT_MOUSE_MOVE)
-         g_freehand.OnMouse((int)lparam, (int)dparam, (StringToInteger(sparam) & 1) != 0);
+   switch(id)
+     {
+      case CHARTEVENT_MOUSE_MOVE:
+         g_app.OnMouseMove((int)lparam, (int)dparam, (int)StringToInteger(sparam));
+         break;
+      case CHARTEVENT_CLICK:
+         g_app.OnClick((int)lparam, (int)dparam);
+         break;
+      case CHARTEVENT_KEYDOWN:
+         g_app.OnKeyDown((int)lparam, (int)StringToInteger(sparam));
+         break;
+      case CHARTEVENT_CHART_CHANGE:
+         g_app.OnChartChange();
+         break;
+     }
   }
