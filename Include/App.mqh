@@ -227,6 +227,8 @@ public:
       m_keyHide = KeyCode(config.keyHide);
       m_keyCancel = KeyCode(config.keyCancel);
 
+      // Restos de una vista previa si MT5 se cerró a mitad de un dibujo.
+      ObjectsDeleteAll(0, DTB_PREVIEW_PREFIX);
       m_settings.Init();
       m_styles.Init(GetPointer(m_settings));
       m_styles.LoadCurrent();

@@ -6,14 +6,12 @@
 
 #define DTB_ERASER_MARGIN_PX   4
 #define DTB_ERASER_HIGHLIGHT   clrMagenta
-#define DTB_ERASER_HOVER_MS    30
 
 // Hit-testing geométrico en píxeles sobre el índice; no depende de CHARTEVENT_OBJECT_CLICK.
 class CEraser
   {
 private:
    CDrawing         *m_hover;
-   ulong             m_lastHoverTest;
 
    static double     DistanceToSegment(const double px, const double py, const double ax, const double ay,
                                        const double bx, const double by)
@@ -77,7 +75,7 @@ private:
      }
 
 public:
-                     CEraser(): m_hover(NULL), m_lastHoverTest(0) {}
+                     CEraser(): m_hover(NULL) {}
 
    // Primero los trazos y bordes, después el interior de los rectángulos; el más reciente gana.
    CDrawing         *HitTest(const CDrawingIndex *index, const int x, const int y) const
@@ -100,10 +98,6 @@ public:
    // Resalta el dibujo bajo el ratón cambiando su color temporalmente.
    void              Hover(const CDrawingIndex *index, const int x, const int y)
      {
-      const ulong now = GetTickCount64();
-      if(now - m_lastHoverTest < DTB_ERASER_HOVER_MS)
-         return;
-      m_lastHoverTest = now;
       CDrawing *hit = HitTest(index, x, y);
       if(hit == m_hover)
          return;
