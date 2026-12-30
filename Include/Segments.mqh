@@ -16,6 +16,8 @@ bool CreateSegment(const string name, const StrokePoint &from, const StrokePoint
    ObjectSetInteger(0, name, OBJPROP_RAY_LEFT, false);
    ObjectSetInteger(0, name, OBJPROP_RAY_RIGHT, false);
    ObjectSetInteger(0, name, OBJPROP_SELECTABLE, false);
+   // Fuera de la lista de objetos (Ctrl+B): el borrador y borrar todo los sustituyen.
+   ObjectSetInteger(0, name, OBJPROP_HIDDEN, true);
    // "\n" suprime la etiqueta emergente.
    ObjectSetString(0, name, OBJPROP_TOOLTIP, "\n");
    return true;

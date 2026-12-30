@@ -2,7 +2,7 @@
 #define DTB_DIAGNOSTICS_MQH
 
 #include "Anchor.mqh"
-#include "StrokeStore.mqh"
+#include "Defines.mqh"
 
 // Mide si MT5 redondea el tiempo a la vela, al leer píxeles y al dibujar.
 void LogTimeResolution(const int x, const int y)
@@ -41,7 +41,7 @@ void LogTimeResolution(const int x, const int y)
 
 // Error entre el píxel dibujado y el píxel donde MT5 coloca el punto anclado.
 void LogStroke(const StrokePoint &points[], const bool &keep[], const int count, const int kept,
-               const int segments, const ulong milliseconds)
+               const int segments, const ulong milliseconds, const int totalObjects)
   {
    double maxX = 0.0, maxY = 0.0;
    for(int i = 0; i < count; i++)
@@ -53,9 +53,9 @@ void LogStroke(const StrokePoint &points[], const bool &keep[], const int count,
       maxY = MathMax(maxY, MathAbs(y - points[i].y));
      }
    PrintFormat("DTB trazo: %s %s escala=%d | puntos %d -> %d | segmentos %d en %I64u ms | "
-               "error máx x=%.0f y=%.0f px | segmentos totales %d",
+               "error máx x=%.0f y=%.0f px | objetos totales %d",
                _Symbol, EnumToString((ENUM_TIMEFRAMES)_Period), (int)ChartGetInteger(0, CHART_SCALE),
-               count, kept, segments, milliseconds, maxX, maxY, CountStrokeSegments());
+               count, kept, segments, milliseconds, maxX, maxY, totalObjects);
    LogTimeResolution(points[0].x, points[0].y);
   }
 
