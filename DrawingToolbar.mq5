@@ -13,9 +13,7 @@
 input color           InpColor           = clrDodgerBlue;       // Color del lápiz
 input int             InpWidth           = 2;                   // Grosor (1-5)
 input double          InpSimplifyPx      = 2.0;                 // Tolerancia de simplificación (px)
-input ENUM_DTB_ANCHOR InpAnchorMode      = DTB_ANCHOR_FRACTION; // Anclaje en el tiempo
-input bool            InpLockScrollInMode = false;              // Bloquear desplazamiento en todo el modo lápiz
-input bool            InpDebugLog        = true;                // Registrar mediciones en la pestaña Expertos
+input bool            InpDebugLog        = false;               // Registrar mediciones en la pestaña Expertos
 
 #define KEY_ESCAPE      27
 #define KEY_P           80
@@ -53,8 +51,6 @@ int OnInit()
    settings.lineColor = InpColor;
    settings.width = (int)MathMax(1, MathMin(5, InpWidth));
    settings.simplifyPx = MathMax(0.0, InpSimplifyPx);
-   settings.anchor = InpAnchorMode;
-   settings.lockScrollInMode = InpLockScrollInMode;
    settings.debugLog = InpDebugLog;
    g_freehand.Configure(settings);
    // No se desactiva al salir: un EA del mismo gráfico puede necesitarlo.
@@ -91,10 +87,6 @@ void OnKeyDown(const int key, const int flags, const int repeatCount)
       else
          if(key == KEY_Z && NoModifiers(modifiers) && g_freehand.IsActive())
             g_freehand.Undo();
-         else
-            // Alternativa por si MT5 deja pasar el Ctrl+Z.
-            if(key == KEY_Z && modifiers.control)
-               g_freehand.Undo();
   }
 
 void OnChartEvent(const int id, const long &lparam, const double &dparam, const string &sparam)

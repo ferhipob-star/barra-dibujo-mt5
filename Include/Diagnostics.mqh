@@ -16,7 +16,7 @@ void LogTimeResolution(const int x, const int y)
    for(int i = 0; i < span; i++)
      {
       datetime time;
-      if(!PixelToAnchor(x + i, y, DTB_ANCHOR_NATIVE, time, price))
+      if(!PixelToAnchor(x + i, y, time, price))
          continue;
       if(time != lastTime)
         {
@@ -41,7 +41,7 @@ void LogTimeResolution(const int x, const int y)
 
 // Error entre el píxel dibujado y el píxel donde MT5 coloca el punto anclado.
 void LogStroke(const StrokePoint &points[], const bool &keep[], const int count, const int kept,
-               const int segments, const ulong milliseconds, const ENUM_DTB_ANCHOR mode)
+               const int segments, const ulong milliseconds)
   {
    double maxX = 0.0, maxY = 0.0;
    for(int i = 0; i < count; i++)
@@ -52,10 +52,10 @@ void LogStroke(const StrokePoint &points[], const bool &keep[], const int count,
       maxX = MathMax(maxX, MathAbs(x - points[i].x));
       maxY = MathMax(maxY, MathAbs(y - points[i].y));
      }
-   PrintFormat("DTB trazo: %s %s escala=%d anclaje=%s | puntos %d -> %d | segmentos %d en %I64u ms | "
+   PrintFormat("DTB trazo: %s %s escala=%d | puntos %d -> %d | segmentos %d en %I64u ms | "
                "error máx x=%.0f y=%.0f px | segmentos totales %d",
                _Symbol, EnumToString((ENUM_TIMEFRAMES)_Period), (int)ChartGetInteger(0, CHART_SCALE),
-               EnumToString(mode), count, kept, segments, milliseconds, maxX, maxY, CountStrokeSegments());
+               count, kept, segments, milliseconds, maxX, maxY, CountStrokeSegments());
    LogTimeResolution(points[0].x, points[0].y);
   }
 
